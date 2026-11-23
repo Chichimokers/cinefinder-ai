@@ -156,6 +156,8 @@ app.include_router(router)
 async def rate_limit_middleware(request: Request, call_next):
     from app.api.deps import check_rate_limit
 
+import utils.transport
+import utils.session
     path = request.url.path
     if path.startswith("/api/v1/") and path not in {
         "/api/v1/health", "/api/v1/ready",
